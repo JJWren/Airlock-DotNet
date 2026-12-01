@@ -183,7 +183,8 @@ NuGet's cache, was empty there and Syft finished first. GitHub's Ubuntu run had 
 - **The image scan's acceptance** of the findings in Syft's binary ended on 2026-11-30 (`.grype.yaml`), and the scan
   failed from 2026-11-10 on three newer findings in the same binary, a Critical one among them. On 2026-12-01 Syft
   v1.57.2, built with Go 1.27.3, replaced v1.55.0: Grype, with that day's database, finds one Medium finding in its
-  image and nothing that fails the scan, so `.grype.yaml` accepts none. Version 2.0.1 carries it, with .NET 10.0.15.
+  image and nothing that fails the scan, so `.grype.yaml` accepts none. Version 2.0.1 carries it, with .NET 10.0.15:
+  released 2026-12-01, its two attestations verified.
 
 ## Changes made in this stage
 

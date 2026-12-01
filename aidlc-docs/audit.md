@@ -1325,3 +1325,19 @@ UI does NOT go through HTTP API (API tested separately), "Q4 — Is the reverse-
 **Context**: OPERATIONS — flaky test fixed; pull request next
 
 ---
+
+## Operations — Pull request 19 opened; answer: check the release
+**Timestamp**: 2026-12-01T21:21:00Z
+**User Input**: "Check the release"
+**AI Response**: "Before the answer: committed d91e284 'Cancel Syft's run once its process has started, so a fast runner cannot finish it first' (the test fix with the records since pull request 18's merge; the check of the added lines for keys, personal paths, the machine name, the time zone, LAN addresses and the temporary marker found nothing), pushed fix/syft-cancel-test and opened https://github.com/JJWren/Airlock-DotNet/pull/19, which the app's Auto-fix watches. Release run 46744903350's attempt 2 passed Version, Lint and Test on Ubuntu and Windows; Publish was running. Asked: 'Check the published 2.0.1 image and its attestations once Publish finishes?' — Check the release. Answer to that question: Publish is still running, started 21:19:35Z; waiting for the run to end, then checking the image's tags, both attestations, main and Dependabot."
+**Context**: OPERATIONS — release 2.0.1 publishing; check started
+
+---
+
+## Operations — Release 2.0.1 published and checked
+**Timestamp**: 2026-12-01T21:24:24Z
+**User Input**: "(none — continuing the release check)"
+**AI Response**: "Release run 46744903350 on v2.0.1 succeeded on attempt 2, ending 21:23:35Z: Version, CI's Lint, Test on Ubuntu and on Windows, and Publish passed; Image skipped as release.yml asks (Publish builds, smoke-tests, scans and attests the image itself). ghcr.io/jjwren/airlock-dotnet: 2.0.1 and latest answer 200 with ghcr.io's anonymous pull token and both name sha256:af272924338a0dc73a7b51ac4e66f331504764e4f0b0088501f52d02e4163fa6; 2.0.0 still names sha256:afc703af127ff540319e41cbf761b8a7e6f6c23a43b443eb1353acc23d5ad7a2. The README's two gh attestation verify commands pass for 2.0.1 from this machine: the build provenance (https://slsa.dev/provenance/v1) and the SBOM (https://spdx.dev/Document/v2.3), each signed by release.yml at refs/tags/v2.0.1, from commit 2dac0b7. main: CI 46744868547 and CodeQL 46744868549 on 2dac0b7 passed; code scanning has no open alert; Dependabot closed its updates that pull request 18 made redundant, and 4 stay open (#4 Actions, #9 dotnet-sdk 10.0.404, which global.json already names, #16 the NuGet group, #17 Scalar.AspNetCore 3.2.0). Pull request 19's CI passed all 8 checks on d91e284 before these records were added."
+**Context**: OPERATIONS — release 2.0.1 published, both attestations verified
+
+---
