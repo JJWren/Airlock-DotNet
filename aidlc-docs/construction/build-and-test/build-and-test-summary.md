@@ -174,12 +174,16 @@ NuGet's cache, was empty there and Syft finished first. GitHub's Ubuntu run had 
 
 ## What is left
 
-- **After the push** (`integration-test-instructions.md`, "After the push"): CI's first run, on 2026-11-03, failed only
-  on defects 9 and 10, with Lint, Image and CodeQL passing, and its second, on their fix, only on defect 11; then CI on
-  its fix, the merge, Dependabot, and the first release with its attestations.
+- **After the push** (`integration-test-instructions.md`, "After the push"): done. CI's first run, on 2026-11-03,
+  failed only on defects 9 and 10, with Lint, Image and CodeQL passing, and its second only on defect 11; the third
+  passed, pull request 1 was merged, and v2.0.0 was released on 2026-11-04 with both attestations verified. Checked on
+  2026-11-30: CodeQL has no open alert on `main`, and Dependabot's updates all fail CI, as `audit.md` records.
 - **This machine's clock** (observation 1): the owner may switch the WSL2 virtual machine's clock source; Airlock needs
   no change.
-- **The image scan's acceptance** of the findings in Syft's binary ends on 2026-11-30 (`.grype.yaml`).
+- **The image scan's acceptance** of the findings in Syft's binary ended on 2026-11-30 (`.grype.yaml`), and the scan
+  failed from 2026-11-10 on three newer findings in the same binary, a Critical one among them. On 2026-12-01 Syft
+  v1.57.2, built with Go 1.27.3, replaced v1.55.0: Grype, with that day's database, finds one Medium finding in its
+  image and nothing that fails the scan, so `.grype.yaml` accepts none. Version 2.0.1 carries it, with .NET 10.0.15.
 
 ## Changes made in this stage
 
@@ -191,3 +195,8 @@ NuGet's cache, was empty there and Syft finished first. GitHub's Ubuntu run had 
 - `aidlc-docs/construction/build-and-test/` (these five documents), the plan, `aidlc-state.md` and `audit.md`.
 - After the push, defects 9 to 11: `tests/Airlock.Architecture.Tests/testconfig.json` and its project file,
   `ProblemDetailsTests`, and `src/Airlock.Application/Scanning/ScanCoordinator.cs` with `StartScanTests`.
+- Syft v1.57.2 and version 2.0.1, 2026-12-01: the `Dockerfile`, both install scripts, `.grype.yaml`, the README,
+  `THIRD-PARTY-NOTICES.md`, `scripts/ci/smoke-test.cs` and `Directory.Build.props`, with `HealthEndpointTests` and
+  `TerminalTests`, which name the version. With it, .NET's 10.0.15 patch, whose ASP.NET Core runtime fixes three High
+  findings the scan met in 10.0.14: `global.json`, the `Dockerfile`'s SDK and runtime images, the notices and
+  `SdkTests`.

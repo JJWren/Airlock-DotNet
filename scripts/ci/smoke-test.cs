@@ -230,9 +230,9 @@ internal static partial class Smoke
             response.StatusCode == HttpStatusCode.OK
                 && health.GetProperty("status").GetString() == "DEGRADED"
                 && checks["Syft"].GetProperty("passing").GetBoolean()
-                && checks["Syft"].GetProperty("detail").GetString() == "1.55.0"
+                && checks["Syft"].GetProperty("detail").GetString() == "1.57.2"
                 && !checks["NVD API key"].GetProperty("passing").GetBoolean(),
-            "health answers 200 DEGRADED, Syft 1.55.0 passing and the key check failing",
+            "health answers 200 DEGRADED, Syft 1.57.2 passing and the key check failing",
             health.GetRawText());
     }
 

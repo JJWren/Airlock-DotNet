@@ -1,11 +1,11 @@
 # Airlock's one image (DR-02 to DR-05, DR-10, DR-24). Every base image is pinned by tag and digest (DR-27,
 # U6-NFR-01), and the runtime stage runs nothing: the chiseled image has no shell (U6-NFR-08).
 
-# Syft v1.55.0, Anchore's own image; its version is also in the install scripts and the README (DR-04).
-FROM ghcr.io/anchore/syft:v1.55.0@sha256:4cc92b64ca74ffca4c94d4c8fcc01f217731375300be14d0b6eeb2e82eaa110a AS syft
+# Syft v1.57.2, Anchore's own image; its version is also in the install scripts and the README (DR-04).
+FROM ghcr.io/anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a AS syft
 
 # The SDK that global.json names (Q-U6-I1).
-FROM mcr.microsoft.com/dotnet/sdk:10.0.403-noble@sha256:de4fe90a98845d75910b9769662465c84de1a934665c431279d1382b2bddc02b AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS build
 WORKDIR /src
 COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
 COPY src/Airlock.Domain/Airlock.Domain.csproj src/Airlock.Domain/
@@ -24,7 +24,7 @@ COPY licenses/ /app/licenses/
 RUN chmod -R u=rwX,go=rX /app
 
 # Chiseled Ubuntu 24.04 with ICU and time-zone data, no shell and no package manager (Q-U6-N1).
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.14-noble-chiseled-extra@sha256:9b755ea799ae649141a073e30d8b62d8095a5465af2b7694d17866e8c05131d8 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble-chiseled-extra@sha256:c8dd08a50d8ffd19bd8da72edee05a7ac15b486a5b1869cf46fdb370bf1fbc76 AS runtime
 ARG VERSION
 ARG REVISION
 ARG CREATED

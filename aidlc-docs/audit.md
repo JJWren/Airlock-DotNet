@@ -1189,3 +1189,99 @@ UI does NOT go through HTTP API (API tested separately), "Q4 — Is the reverse-
 **Context**: OPERATIONS — defect 11 fixed on feature/u6-delivery; CI to run again
 
 ---
+
+## Operations — Pushed f4ed925; question on the release tag's signature
+**Timestamp**: 2026-11-04T15:13:00Z
+**User Input**: "(none — continuing toward the merge)"
+**AI Response**: "Committed defect 11's fix and its records as f4ed925, after the scan of the 61 added lines (its only matches: the versions 10.0.400, 10.0.11 and 10.0.14 quoted in this audit), and pushed feature/u6-delivery: 7335ca0..f4ed925. Read the pull request's checks once: 7 pass, 1 pending, none fail. For the release tag: git's tag.gpgsign is on, with a user.signingkey and Gpg4win's gpg 2.4.8 as gpg.program, but that GnuPG holds no secret key, nor the signing key's public part, and no smartcard is connected, so git cannot sign v2.0.0 on this machine; signing is not bypassed without the owner's word. Asked: 'Your git config signs tags, but the signing key isn't on this machine. How should v2.0.0 be tagged once the pull request is merged?' — A) Unsigned, this once (Recommended); B) You tag it; C) Hold the release."
+**Context**: OPERATIONS — awaiting the owner's answer on the tag; CI finishing on f4ed925
+
+---
+
+## Operations — Answer: an unsigned tag, this once
+**Timestamp**: 2026-11-04T15:15:29Z
+**User Input**: "\"Your git config signs tags, but the signing key isn't on this machine. How should v2.0.0 be tagged once the pull request is merged?\"=\"A) Unsigned, this once (Recommended)\""
+**AI Response**: "Once CI passes and the pull request is merged, v2.0.0 is an annotated tag on the merge commit made with git tag --no-sign, for this release only; the git config stays as it is. The image's proof of origin is its two attestations, which release.yml verifies before tagging the image."
+**Context**: OPERATIONS — release tag approved unsigned, this once
+
+---
+
+## Operations — Merged; v2.0.0 tagged and pushed
+**Timestamp**: 2026-11-04T15:16:55Z
+**User Input**: "(none — continuing the merge and the release)"
+**AI Response**: "CI's third run on f4ed925 and its CodeQL run passed: all 8 checks (Lint, Test on Ubuntu and on Windows, Image, CodeQL's two analyses and its result, and the GitGuardian check), CLEAN. Merged pull request 1 with a merge commit, pinned to head f4ed925, with the keyring sign-in: 9ae665b 'Merge pull request #1 from JJWren/feature/u6-delivery' at 2026-11-04T15:16:04Z, parents 04a3ca0 and f4ed925, its tree f4ed925's, so the commit ids the documents cite stay valid. The branch feature/u6-delivery is kept. Local main fast-forwarded to 9ae665b, whose Directory.Build.props says 2.0.0. Tagged it v2.0.0, annotated with 'Airlock 2.0.0', with git tag --no-sign as approved (tag object f92beaf), and pushed the tag. Started: Release run 41856022505 on v2.0.0; CI 41855946622 and CodeQL 41855946845 on main; four Dependabot Updates runs. Read the release once: Version passed (the tag, the version and no package yet on ghcr.io), CI's Lint passed, its two Test jobs running, Image skipped as release.yml asks; Publish follows. The session does not watch runs, so the release, CodeQL on main and Dependabot's first updates are checked on the owner's word. Asked: 'Check the release and its attestations?' — Check the release."
+**Context**: OPERATIONS — pull request 1 merged; the first release running
+
+---
+
+## Operations — Answer: check the release
+**Timestamp**: 2026-11-30T21:04:26Z
+**User Input**: "Check the release"
+**AI Response**: "Answer to 'Check the release and its attestations?'. Release run 41856022505 on v2.0.0 succeeded on 2026-11-04, from 15:16:34Z to 15:23:21Z: Version, CI's Lint and its Test jobs on Ubuntu and Windows passed, Image skipped as release.yml asks, and Publish passed. Checking next, from this machine as the README's readers would: the image's tags on ghcr.io and the README's two gh attestation verify commands; then CodeQL and CI on main, and Dependabot's updates."
+**Context**: OPERATIONS — the first release published; checks after the push
+
+---
+
+## Operations — Checks after the push
+**Timestamp**: 2026-11-30T21:08:28Z
+**User Input**: "(none — continuing the checks after the push)"
+**AI Response**: "The release: ghcr.io/jjwren/airlock-dotnet is public (ghcr.io issues an anonymous pull token, and the manifests of 2.0.0 and latest answer 200); both tags name sha256:afc703af127ff540319e41cbf761b8a7e6f6c23a43b443eb1353acc23d5ad7a2. The README's two gh attestation verify commands pass from this machine (gh 2.92.0): the build provenance (https://slsa.dev/provenance/v1) and the SBOM (https://spdx.dev/Document/v2.3), each signed by release.yml at refs/tags/v2.0.0, from commit 9ae665b, for that digest. main: CI 41855946622 and CodeQL on 9ae665b passed, so did CodeQL's four weekly runs since, and code scanning has no open alert. Dependabot: 22 update runs, 18 passed; the 4 failures are its weekly Docker job for / and /.github/ci-tools, reporting dependency_file_not_supported with a 400 'The request contains invalid or unauthorized changes', though it still opened the root Dockerfile's updates. It opened 14 pull requests, #2 to #15: 7 open (#4, #5, #7, #9, #10, #13, #15) and 7 closed by Dependabot as superseded. CI fails on all 14; CodeQL passes on each. Image fails on 13, all but #3: on #4 (Actions only) and #7 (the ASP.NET base image's digest) its scan finds, in Syft v1.55.0's binary in the image, github.com/andybalholm/brotli v1.2.0 (GO-2026-6888, Critical, in CISA's Known Exploited Vulnerabilities, fixed in 1.2.7), golang.org/x/net v0.61.0 (GO-2026-6860, High, fixed in 0.62.0) and github.com/klauspost/compress v1.20.1 (GO-2026-6865, High, fixed in 1.20.2), published after the release, so the 2.0.0 image carries them. Test fails as designed on the package and SDK updates (NoticesTests: THIRD-PARTY-NOTICES.md lists the old versions until a licence check updates it) and on the Syft updates (the version and its checksums are pinned elsewhere too); on #5 it failed on Windows only, in SyftIntegrationTests' cancellation test, as Syft ended before the 1.5 s cancel. The 12 findings .grype.yaml accepts in the same binary reach their review-by date today, 2026-11-30, so from 2026-12-01 UTC a repository test fails on every run until Syft is replaced or they are reviewed. Dependabot alerts and security updates are still off, the owner's settings. Recorded in aidlc-state.md and build-and-test-summary.md; nothing committed yet, as every pull request now fails the image scan until Syft is replaced. Asked: 'Replace Syft v1.55.0 and release 2.0.1 in this session?' — Yes, do it here; Not now."
+**Context**: OPERATIONS — release checked; follow-ups found
+
+---
+
+## Operations — Answer: replace Syft and release 2.0.1 here
+**Timestamp**: 2026-12-01T20:28:15Z
+**User Input**: "Yes, do it here"
+**AI Response**: "Answer to 'Replace Syft v1.55.0 and release 2.0.1 in this session?'. Next: pick the Syft release whose binary carries the fixed modules, ask before downloading it, update every pin (the Dockerfile, the install scripts and their checksums, THIRD-PARTY-NOTICES.md, the README, the pin tests) and the accepted findings in .grype.yaml, scan and test the image locally, then commit the records with the fix on a new branch, open a pull request, merge when CI passes and release 2.0.1."
+**Context**: OPERATIONS — Syft replacement and the 2.0.1 release started
+
+---
+
+## Operations — Syft v1.57.2 chosen; downloads asked
+**Timestamp**: 2026-12-01T20:31:40Z
+**User Input**: "(none — continuing the Syft replacement)"
+**AI Response**: "Syft's newest release is v1.57.2 (2026-11-16), the one Dependabot's pull request 10 proposes. Its go.mod at the tag has github.com/andybalholm/brotli v1.2.8, golang.org/x/net v0.62.0, github.com/klauspost/compress v1.20.3 and github.com/go-jose/go-jose/v4 v4.1.6, each at or past its fix; the Go it was built with is read from the binary itself. Its image index on ghcr.io is sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a, as Dependabot's pull request names. Asked before downloading, A/B/C: A) all four (Recommended): ghcr.io/anchore/syft:v1.57.2 for linux/amd64 (about 31.7 MB), syft_1.57.2_checksums.txt (2,690 bytes) and syft_1.57.2_windows_amd64.zip (30,303,984 bytes) from github.com/anchore/syft's release, and Grype's vulnerability database vulnerability-db_v6.1.10_2026-12-01T00:28:55Z_1796106490.tar.zst (211,481,065 bytes) from grype.anchore.io; B) the image and the checksums only, with CI's image job doing the Grype scan; C) the checksums only."
+**Context**: OPERATIONS — permission for downloads
+
+---
+
+## Operations — Answer: all four downloads
+**Timestamp**: 2026-12-01T20:31:59Z
+**User Input**: "\"Syft v1.57.2 has the fixed modules. What may I download to check it locally? (Sizes: Syft image ~31.7 MB, checksums 2.7 KB and Windows zip 30.3 MB from github.com/anchore/syft, Grype database 211.5 MB from grype.anchore.io.)\"=\"A) All four (Recommended)\""
+**AI Response**: "Downloading the four as listed: the Syft image by digest, the checksums file, the Windows archive through scripts/install-tools.ps1 once it carries v1.57.2's checksums, and Grype's database into the scan's work folder."
+**Context**: OPERATIONS — downloads approved
+
+---
+
+## Operations — Syft v1.57.2 in place and tested; version 2.0.1
+**Timestamp**: 2026-12-01T20:46:38Z
+**User Input**: "(none — continuing the Syft replacement)"
+**AI Response**: "Downloaded syft_1.57.2_checksums.txt (2,690 bytes); its six archive sums match the digests GitHub records for the release's assets. Pulled ghcr.io/anchore/syft:v1.57.2 at sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a: syft version gives 1.57.2, built 2026-11-16 from 1a72047 with go1.27.3. Grype v0.121.0, the pinned image, with that day's database (v6.1.10, built 2026-12-01), finds one match in it: Go's standard library, GO-2026-6859, Medium, fixed in 1.27.4, which does not fail the scan; none of the 12 accepted findings or the 3 newer ones. Syft's LICENSE at v1.57.2 is the same as licenses/syft/LICENSE. Changed: the Dockerfile's syft stage to that tag and digest (as Dependabot's pull request 10); both install scripts to 1.57.2 with the six new sums; .grype.yaml to ignore: [], with a comment, since none is needed; the README (install step, What Syft finds, the scan note, and the attestation commands to 2.0.1), THIRD-PARTY-NOTICES.md and the smoke test to v1.57.2; Directory.Build.props to 2.0.1, with HealthEndpointTests and TerminalTests, which name the version. Installed syft_1.57.2_windows_amd64.zip with scripts/install-tools.ps1, which checked its SHA-256. dotnet test in Debug, as CI runs it, with SYFT_BINARY_PATH on that Syft: 1,254 tests, 1,251 passed, 3 skipped, Syft's integration tests among those run. A Release run had one failure, InfrastructureRules.The_call_rule_sees_the_TimeProvider_calls: in a Release build the compiler makes NvdRequestPacer's async method a struct, and the rule no longer sees its GetTimestamp call; this change touches neither, and CI builds Debug, so it is recorded as a follow-up. The image itself is built, smoke-tested and scanned by CI's Image job. Next: a new branch from main, the secrets check of the staged files, the commit, and the pull request."
+**Context**: OPERATIONS — Syft replaced locally; tests pass
+
+---
+
+## Operations — Pull request 18 opened; question on the 2.0.1 tag's signature
+**Timestamp**: 2026-12-01T20:47:57Z
+**User Input**: "(none — continuing the Syft replacement)"
+**AI Response**: "On branch fix/syft-1.57.2 from main (9ae665b, the same tree as feature/u6-delivery), staged the 13 changed files; the check of the 145 added lines for keys, tokens, personal paths, the machine name, the time zone and LAN addresses found nothing. Committed 5136a42 'Replace Syft v1.55.0 with v1.57.2 and make the version 2.0.1', pushed the branch, and opened https://github.com/JJWren/Airlock-DotNet/pull/18 with the keyring sign-in; the app's Auto-fix watches it. This machine's GnuPG now has one secret key, 453139EFEF6115D9, but not 36369B93557E6BED9DDF4D4FEFE64A6B79D38A0D, the user.signingkey that tag.gpgsign uses, so a signed v2.0.1 tag would fail as v2.0.0's did. Asked, A/B/C: 'How should v2.0.1 be tagged once pull request 18 is merged?' — A) Unsigned, this once (Recommended); B) Signed with 453139EFEF6115D9; C) The owner tags it."
+**Context**: OPERATIONS — pull request 18; release tag's signature asked
+
+---
+
+## Operations — Answer: an unsigned 2.0.1 tag, this once
+**Timestamp**: 2026-12-01T20:52:37Z
+**User Input**: "\"Once pull request 18 is merged, how should v2.0.1 be tagged? Your git config signs tags with key 36369B93…, which still isn't on this machine; GnuPG now holds a different secret key, 453139EFEF6115D9.\"=\"A) Unsigned, this once (Recommended)\""
+**AI Response**: "Once CI passes and pull request 18 is merged, v2.0.1 is an annotated tag on the merge commit made with git tag --no-sign, for this release only; the git config stays as it is."
+**Context**: OPERATIONS — release tag approved unsigned, this once
+
+---
+
+## Operations — Pull request 18's first CI run: the .NET 10.0.15 patch
+**Timestamp**: 2026-12-01T20:54:07Z
+**User Input**: "(none — the app turned on Auto-fix for this session's pull requests; continuing the Syft replacement)"
+**AI Response**: "CI run 46741668151 on 5136a42: Lint, CodeQL and the GitGuardian check passed; three failed, all from a .NET patch released since, not from Syft. Image: Grype finds no Syft finding, but three High ones in Microsoft.AspNetCore.App.Runtime.linux-x64 10.0.14, fixed in 10.0.15 (GHSA-wr8v-9x5q-ggcm, GHSA-x33c-w48q-qrgc, GHSA-67wp-ghc2-fw2g). Test, on Ubuntu and Windows: NoticesTests, as the runners' SDK is 10.0.404, which global.json's latestPatch takes, and restores Microsoft.AspNetCore.App.Internal.Assets 10.0.15 while THIRD-PARTY-NOTICES.md lists 10.0.14. Fix: global.json to 10.0.404 (as Dependabot's dotnet-sdk update), the Dockerfile's build stage to mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d and its runtime stage to mcr.microsoft.com/dotnet/aspnet:10.0.15-noble-chiseled-extra@sha256:c8dd08a50d8ffd19bd8da72edee05a7ac15b486a5b1869cf46fdb370bf1fbc76 (the tags' index digests on mcr.microsoft.com; Dependabot's Docker updates only re-pinned 10.0.403 and 10.0.14), the notices' row to 10.0.15, and the README's SDK line and SdkTests to 10.0.404. This machine has SDK 10.0.403 only, so the Delivery tests were run with global.json lowered to 10.0.403 for the run and then restored: 86 tests, 84 passed; the 2 failures are the ones that lowering causes (SdkTests' pin, and NoticesTests, whose first difference is the 10.0.15 row). CI, with SDK 10.0.404, checks the rest."
+**Context**: OPERATIONS — CI failures on pull request 18 fixed
+
+---

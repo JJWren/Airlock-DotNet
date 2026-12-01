@@ -13,7 +13,7 @@ the SDK, which brings `Microsoft.AspNetCore.App.Internal.Assets`, changes its li
 
 | Package | Version | Licence | Copyright, as the package states it |
 |---|---|---|---|
-| Microsoft.AspNetCore.App.Internal.Assets | 10.0.14 | MIT | © Microsoft Corporation. All rights reserved. |
+| Microsoft.AspNetCore.App.Internal.Assets | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.AspNetCore.OpenApi | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.OpenApi | 2.12.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | MudBlazor | 9.11.0 | MIT | Copyright 2026 MudBlazor |
@@ -53,8 +53,8 @@ lists them in its package, and their licence texts are in `licenses/questpdf/`, 
 
 ## Syft
 
-Syft v1.55.0, by Anchore, is in the image at `/app/bin/syft`. It is under the Apache License 2.0. Its licence text is
-`licenses/syft/LICENSE`, copied from Syft's v1.55.0 release, since Syft's own image carries none. Syft's binary
+Syft v1.57.2, by Anchore, is in the image at `/app/bin/syft`. It is under the Apache License 2.0. Its licence text is
+`licenses/syft/LICENSE`, copied from Syft's v1.57.2 release, since Syft's own image carries none. Syft's binary
 includes Go modules under their own licences. The SBOM attested with each published image lists them.
 
 ## Fonts

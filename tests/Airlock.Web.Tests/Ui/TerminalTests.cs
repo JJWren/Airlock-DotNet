@@ -89,7 +89,7 @@ public sealed partial class TerminalTests
         var saved = Assert.Single(ui.Module.Invocations["downloadText"]);
         Assert.Equal("airlock_audit_2026-10-22T12-05-00-000Z.log", saved.Arguments[0]);
         Assert.Equal(
-            "# Airlock 2.0.0 Live Log, exported 2026-10-22 14:05:00 UTC+02:00 (Europe/Berlin)\n"
+            "# Airlock 2.0.1 Live Log, exported 2026-10-22 14:05:00 UTC+02:00 (Europe/Berlin)\n"
             + "14:00:00 INFO 🚀 Initializing vetting sequence for: requirements.txt\n"
             + "14:00:31 WARNING ⚠️ NVD CPE Search failed: NVD returned 503\n",
             saved.Arguments[1]);
