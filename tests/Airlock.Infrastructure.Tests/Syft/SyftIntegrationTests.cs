@@ -88,25 +88,49 @@ public sealed class SyftIntegrationTests : IDisposable
     {
         Assert.SkipUnless(Syft.Exists, "Syft is not installed; set SYFT_BINARY_PATH or run scripts/install-tools.");
         var processName = Path.GetFileNameWithoutExtension(Syft.Path);
-        var before = Process.GetProcessesByName(processName).Length;
+        var before = ProcessIds(processName);
         var large = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
         using var cancel = CancellationTokenSource.CreateLinkedTokenSource(Test.Token);
         var run = Generator().GenerateAsync(new DirectorySource(Directory.Exists(large) ? large : AppContext.BaseDirectory), cancel.Token).AsTask();
-        await Task.Delay(1_500, Test.Token);
 
+        // Cancel as soon as a new Syft process runs: on a fast runner Syft can finish a small folder within a fixed delay.
+        // Another test's Syft may still be ending, so processes are told apart by id, not counted.
+        var startBy = DateTime.UtcNow.AddSeconds(10);
+        while (!ProcessIds(processName).Except(before).Any() && !run.IsCompleted && DateTime.UtcNow < startBy)
+        {
+            await Task.Delay(10, Test.Token);
+        }
+
+        Assert.False(run.IsCompleted, "Syft ended before it could be cancelled");
         await cancel.CancelAsync();
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => run.WaitAsync(TimeSpan.FromSeconds(5), Test.Token));
         var deadline = DateTime.UtcNow.AddSeconds(5);
-        while (Process.GetProcessesByName(processName).Length > before && DateTime.UtcNow < deadline)
+        while (ProcessIds(processName).Except(before).Any() && DateTime.UtcNow < deadline)
         {
             await Task.Delay(50, Test.Token);
         }
 
-        Assert.True(Process.GetProcessesByName(processName).Length <= before);
+        Assert.Empty(ProcessIds(processName).Except(before));
     }
 
     public void Dispose() => folder.Dispose();
+
+    private static HashSet<int> ProcessIds(string name)
+    {
+        var processes = Process.GetProcessesByName(name);
+        try
+        {
+            return [.. processes.Select(process => process.Id)];
+        }
+        finally
+        {
+            foreach (var process in processes)
+            {
+                process.Dispose();
+            }
+        }
+    }
 
     /// <summary>A docker-archive image: one layer with Alpine's release file and its package database.</summary>
     private static byte[] ImageArchive()

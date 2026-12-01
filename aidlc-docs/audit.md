@@ -1285,3 +1285,67 @@ UI does NOT go through HTTP API (API tested separately), "Q4 — Is the reverse-
 **Context**: OPERATIONS — CI failures on pull request 18 fixed
 
 ---
+
+## Operations — Answer: check and merge pull request 18
+**Timestamp**: 2026-12-01T21:04:32Z
+**User Input**: "Check and merge"
+**AI Response**: "Answer to 'Once CI passes, check and merge pull request 18, then tag v2.0.1?'. Pushed ae2171d and updated the pull request's title and description for the .NET patch; the app's Auto-fix event for head 5136a42 was skipped as that head was already replaced. At head ae2171d all 8 checks pass (Analyze csharp and javascript-typescript, CodeQL, the GitGuardian check, Image, Lint, Test on Ubuntu 24.04 and Windows 2025); MERGEABLE, CLEAN. Merging with a merge commit pinned to ae2171d, then tagging v2.0.1 unsigned as approved."
+**Context**: OPERATIONS — pull request 18 checked; merging
+
+---
+
+## Operations — Merged; v2.0.1 tagged and pushed
+**Timestamp**: 2026-12-01T21:05:05Z
+**User Input**: "(none — continuing the merge and the release)"
+**AI Response**: "Merged pull request 18 with a merge commit, pinned to head ae2171d, with the keyring sign-in: 2dac0b7 'Merge pull request #18 from JJWren/fix/syft-1.57.2' at 2026-12-01T21:04:52Z, parents 9ae665b and ae2171d, its tree ae2171d's; its Directory.Build.props says 2.0.1. The branch fix/syft-1.57.2 is kept. Tagged 2dac0b7 v2.0.1, annotated with 'Airlock 2.0.1', with git tag --no-sign as approved (tag object f722fa6, no signature), and pushed the tag. Release run 46744903350 on v2.0.1 is queued. These records, written after the merge, are not committed yet. The session does not watch runs, so the release is checked on the owner's word. Asked: 'Check the 2.0.1 release and its attestations?' — Check the release; Not now."
+**Context**: OPERATIONS — pull request 18 merged; release 2.0.1 running
+
+---
+
+## Operations — Answer: check the 2.0.1 release; it failed on the flaky Syft test
+**Timestamp**: 2026-12-01T21:11:02Z
+**User Input**: "Check the release"
+**AI Response**: "Answer to 'Check the 2.0.1 release and its attestations?'. Release run 46744903350 on v2.0.1 failed, 21:05:06Z to 21:07:32Z: Version, CI's Lint and Test on Ubuntu passed; Test on Windows failed; Image and Publish were skipped, so nothing was pushed to ghcr.io and 2.0.0 is still latest. The one failure, of 1,254 tests, is SyftIntegrationTests.Cancelling_a_real_run_leaves_no_Syft_process_behind (2.3 s): Syft v1.57.2 finished scanning the runner's NuGet cache before the test's fixed 1.5 s delay ended, so there was no run to cancel (Assert.ThrowsAny, no exception). It is the Windows timing follow-up of 2026-11-30, not a defect of 2.0.1: CI on the same commit passed on the pull request (46743012756) and on main (46744868547). Asked, A/B/C: 'The 2.0.1 release failed only on the flaky Windows Syft cancellation test. How should it go out?' — A) Rerun the failed job, then fix the test in its own pull request (Recommended); B) Fix the test first, release 2.0.2, leave v2.0.1 unreleased; C) Fix the test and move the v2.0.1 tag to it."
+**Context**: OPERATIONS — release 2.0.1 failed in CI; question asked
+
+---
+
+## Operations — Answer: rerun the release, then fix the test
+**Timestamp**: 2026-12-01T21:17:13Z
+**User Input**: "\"The 2.0.1 release run failed only on the flaky Windows Syft cancellation test (Syft finished before the test's fixed 1.5 s cancel); nothing was published. How should 2.0.1 go out?\"=\"A) Rerun, then fix (Recommended)\""
+**AI Response**: "Reran release run 46744903350's failed jobs with the keyring sign-in: attempt 2 runs CI's Test on Windows again, then Image and Publish, on the same tag and commit. Next, on a new branch from main, the test cancels as soon as the Syft process has started instead of after a fixed 1.5 s, in its own pull request with the records written since the merge."
+**Context**: OPERATIONS — release rerun; test fix started
+
+---
+
+## Operations — The Syft cancellation test fixed
+**Timestamp**: 2026-12-01T21:19:29Z
+**User Input**: "(none — continuing the test fix)"
+**AI Response**: "Branch fix/syft-cancel-test from main (2dac0b7). Reproduced CI's failure on this machine: with the test pointed at its small fallback folder for the run (a marked temporary change), 3 of 3 runs failed with 'Assert.ThrowsAny() Failure: No exception was thrown', as Syft v1.57.2 ended within the fixed 1.5 s delay. Fix in SyftIntegrationTests.Cancelling_a_real_run_leaves_no_Syft_process_behind: instead of the delay, the test waits, polling every 10 ms for up to 10 s, until the Syft process has started, asserts the run has not ended, then cancels. With the small folder, 20 of 20 runs passed; the temporary change was then removed (no marker left), and Airlock.Infrastructure.Tests passed: 276 tests, 273 passed, 3 skipped (built with SDK 10.0.403 for the run, global.json restored after). Release run 46744903350's attempt 2 is still on CI's Windows tests."
+**Context**: OPERATIONS — flaky test fixed; pull request next
+
+---
+
+## Operations — Pull request 19 opened; answer: check the release
+**Timestamp**: 2026-12-01T21:21:00Z
+**User Input**: "Check the release"
+**AI Response**: "Before the answer: committed d91e284 'Cancel Syft's run once its process has started, so a fast runner cannot finish it first' (the test fix with the records since pull request 18's merge; the check of the added lines for keys, personal paths, the machine name, the time zone, LAN addresses and the temporary marker found nothing), pushed fix/syft-cancel-test and opened https://github.com/JJWren/Airlock-DotNet/pull/19, which the app's Auto-fix watches. Release run 46744903350's attempt 2 passed Version, Lint and Test on Ubuntu and Windows; Publish was running. Asked: 'Check the published 2.0.1 image and its attestations once Publish finishes?' — Check the release. Answer to that question: Publish is still running, started 21:19:35Z; waiting for the run to end, then checking the image's tags, both attestations, main and Dependabot."
+**Context**: OPERATIONS — release 2.0.1 publishing; check started
+
+---
+
+## Operations — Release 2.0.1 published and checked
+**Timestamp**: 2026-12-01T21:24:24Z
+**User Input**: "(none — continuing the release check)"
+**AI Response**: "Release run 46744903350 on v2.0.1 succeeded on attempt 2, ending 21:23:35Z: Version, CI's Lint, Test on Ubuntu and on Windows, and Publish passed; Image skipped as release.yml asks (Publish builds, smoke-tests, scans and attests the image itself). ghcr.io/jjwren/airlock-dotnet: 2.0.1 and latest answer 200 with ghcr.io's anonymous pull token and both name sha256:af272924338a0dc73a7b51ac4e66f331504764e4f0b0088501f52d02e4163fa6; 2.0.0 still names sha256:afc703af127ff540319e41cbf761b8a7e6f6c23a43b443eb1353acc23d5ad7a2. The README's two gh attestation verify commands pass for 2.0.1 from this machine: the build provenance (https://slsa.dev/provenance/v1) and the SBOM (https://spdx.dev/Document/v2.3), each signed by release.yml at refs/tags/v2.0.1, from commit 2dac0b7. main: CI 46744868547 and CodeQL 46744868549 on 2dac0b7 passed; code scanning has no open alert; Dependabot closed its updates that pull request 18 made redundant, and 4 stay open (#4 Actions, #9 dotnet-sdk 10.0.404, which global.json already names, #16 the NuGet group, #17 Scalar.AspNetCore 3.2.0). Pull request 19's CI passed all 8 checks on d91e284 before these records were added."
+**Context**: OPERATIONS — release 2.0.1 published, both attestations verified
+
+---
+
+## Operations — Pull request 19's CI: the test told processes apart by count
+**Timestamp**: 2026-12-01T21:31:44Z
+**User Input**: "(none — the app's Auto-fix reported Test (windows-2025) failing on pull request 19 at head 82051b6)"
+**AI Response**: "CI run 46748552798 on 82051b6 failed on Windows in the same test, now at its new check: 'Syft ended before it could be cancelled' (4.6 s). Syft did run, but the test waited for the number of Syft processes to rise above the number before the run; a Syft process of the class's previous test, still ending when that number was taken, left as this run's started, so the number never rose. Reproduced on this machine with a marked temporary decoy (a Syft process started before the count and gone before the run, with the small folder as target): 3 of 3 runs failed with that message. Fix: the test takes the ids of the Syft processes before the run, cancels once a process with a new id exists, and checks that no process with a new id remains; a helper disposes the Process objects it reads. With the decoy, 15 of 15 runs passed; the decoy and the small folder were removed (no marker left), and Airlock.Infrastructure.Tests passed 3 times in a row: 276 tests, 273 passed, 3 skipped each (built with SDK 10.0.403 for the runs, global.json restored after). The application is unchanged."
+**Context**: OPERATIONS — CI failure on pull request 19 fixed
+
+---

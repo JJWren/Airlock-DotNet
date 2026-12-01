@@ -183,7 +183,8 @@ NuGet's cache, was empty there and Syft finished first. GitHub's Ubuntu run had 
 - **The image scan's acceptance** of the findings in Syft's binary ended on 2026-11-30 (`.grype.yaml`), and the scan
   failed from 2026-11-10 on three newer findings in the same binary, a Critical one among them. On 2026-12-01 Syft
   v1.57.2, built with Go 1.27.3, replaced v1.55.0: Grype, with that day's database, finds one Medium finding in its
-  image and nothing that fails the scan, so `.grype.yaml` accepts none. Version 2.0.1 carries it, with .NET 10.0.15.
+  image and nothing that fails the scan, so `.grype.yaml` accepts none. Version 2.0.1 carries it, with .NET 10.0.15:
+  released 2026-12-01, its two attestations verified.
 
 ## Changes made in this stage
 
@@ -200,3 +201,6 @@ NuGet's cache, was empty there and Syft finished first. GitHub's Ubuntu run had 
   `TerminalTests`, which name the version. With it, .NET's 10.0.15 patch, whose ASP.NET Core runtime fixes three High
   findings the scan met in 10.0.14: `global.json`, the `Dockerfile`'s SDK and runtime images, the notices and
   `SdkTests`.
+- After 2.0.1's first release run failed on it, 2026-12-01: `SyftIntegrationTests`' cancellation test cancels once
+  a Syft process with a new id has started, not after a fixed 1.5 s that a fast runner's Syft could outlast, and
+  tells its processes apart from another test's by id.
