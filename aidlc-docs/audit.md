@@ -1341,3 +1341,11 @@ UI does NOT go through HTTP API (API tested separately), "Q4 — Is the reverse-
 **Context**: OPERATIONS — release 2.0.1 published, both attestations verified
 
 ---
+
+## Operations — Pull request 19's CI: the test told processes apart by count
+**Timestamp**: 2026-12-01T21:31:44Z
+**User Input**: "(none — the app's Auto-fix reported Test (windows-2025) failing on pull request 19 at head 82051b6)"
+**AI Response**: "CI run 46748552798 on 82051b6 failed on Windows in the same test, now at its new check: 'Syft ended before it could be cancelled' (4.6 s). Syft did run, but the test waited for the number of Syft processes to rise above the number before the run; a Syft process of the class's previous test, still ending when that number was taken, left as this run's started, so the number never rose. Reproduced on this machine with a marked temporary decoy (a Syft process started before the count and gone before the run, with the small folder as target): 3 of 3 runs failed with that message. Fix: the test takes the ids of the Syft processes before the run, cancels once a process with a new id exists, and checks that no process with a new id remains; a helper disposes the Process objects it reads. With the decoy, 15 of 15 runs passed; the decoy and the small folder were removed (no marker left), and Airlock.Infrastructure.Tests passed 3 times in a row: 276 tests, 273 passed, 3 skipped each (built with SDK 10.0.403 for the runs, global.json restored after). The application is unchanged."
+**Context**: OPERATIONS — CI failure on pull request 19 fixed
+
+---

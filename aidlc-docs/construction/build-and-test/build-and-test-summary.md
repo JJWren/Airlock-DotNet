@@ -202,4 +202,5 @@ NuGet's cache, was empty there and Syft finished first. GitHub's Ubuntu run had 
   findings the scan met in 10.0.14: `global.json`, the `Dockerfile`'s SDK and runtime images, the notices and
   `SdkTests`.
 - After 2.0.1's first release run failed on it, 2026-12-01: `SyftIntegrationTests`' cancellation test cancels once
-  Syft's process has started, not after a fixed 1.5 s that a fast runner's Syft could outlast.
+  a Syft process with a new id has started, not after a fixed 1.5 s that a fast runner's Syft could outlast, and
+  tells its processes apart from another test's by id.

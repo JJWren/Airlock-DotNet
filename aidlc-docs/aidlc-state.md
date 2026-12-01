@@ -5,7 +5,7 @@
 **Workflow path**: Full (decision N8)
 **Current phase**: OPERATIONS
 **Current stage**: Operations — v2.0.1 released 2026-12-01 and checked, with follow-ups; v2.0.0 released 2026-11-04; Build and Test approved 2026-11-02T14:34:31Z
-**Last updated**: 2026-12-01T21:24:24Z
+**Last updated**: 2026-12-01T21:31:44Z
 
 ## INCEPTION PHASE
 
