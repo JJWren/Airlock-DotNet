@@ -1349,3 +1349,35 @@ UI does NOT go through HTTP API (API tested separately), "Q4 — Is the reverse-
 **Context**: OPERATIONS — CI failure on pull request 19 fixed
 
 ---
+
+## Operations — Answer: check and merge pull request 19
+**Timestamp**: 2026-12-01T21:37:07Z
+**User Input**: "Check and merge"
+**AI Response**: "Answer to 'Merge pull request 19 once its CI passes?'. At head 5a6d7ab all 8 checks passed (Analyze csharp and javascript-typescript, CodeQL, the GitGuardian check, Image, Lint, Test on Ubuntu 24.04 and on Windows 2025, the cancellation test among them); MERGEABLE, CLEAN. Merged with a merge commit pinned to 5a6d7ab, with the keyring sign-in: 8142e41 'Merge pull request #19 from JJWren/fix/syft-cancel-test' at 2026-12-01T21:37:25Z, parents 2dac0b7 and 5a6d7ab, its tree 5a6d7ab's. The branch is kept. Local main fast-forwarded to 8142e41. This entry and the state file's are written after the merge and not committed. No release follows: the change is to a test only, and 2.0.1 is published."
+**Context**: OPERATIONS — pull request 19 merged
+
+---
+
+## Operations — Answer: fix the architecture rule that fails in Release builds
+**Timestamp**: 2026-12-01T21:37:55Z
+**User Input**: "Yes, fix it here"
+**AI Response**: "Answer to 'Fix the architecture test that fails in Release builds next, with these records?'. Branch fix/release-architecture-rule from main (8142e41), carrying the uncommitted records."
+**Context**: OPERATIONS — Release-build architecture rule; started
+
+---
+
+## Operations — Cause found: ArchUnitNET 0.13.4 loses async code in Release builds; download asked
+**Timestamp**: 2026-12-01T21:39:16Z
+**User Input**: "(none — continuing the fix)"
+**AI Response**: "A marked throwaway probe in Airlock.Architecture.Tests listed the TimeProvider calls ArchUnitNET records for NvdRequestPacer (global.json lowered to 10.0.403 for the runs, as this machine has no SDK 10.0.404, then restored): in Debug, GetElapsedTime, Task.Delay(TimeSpan, TimeProvider, CancellationToken) and GetTimestamp; in Release, GetElapsedTime only. In a Release build the compiler makes an async method's state machine a struct, and ArchUnitNET 0.13.4 reads only class state machines, so every call inside an async method is lost: the control test fails, and every negative rule (the clock and timer rules of each layer) passes without checking async code. ArchUnitNET 0.13.5 (released 2026-10-26) fixes it: its loader reads the state machine from AsyncStateMachineAttribute (TNG/ArchUnitNET pull request 500, issue 498), and also adds the calls inside async lambdas; its notes warn that rules may find new violations. Its packages' dependencies are those of 0.13.4. Asked before downloading, A/B/C: A) TngTech.ArchUnitNET 0.13.5 (392,600 bytes) and TngTech.ArchUnitNET.xUnitV3 0.13.5 (38,438 bytes) from api.nuget.org (Recommended); B) no download: the architecture tests read the Debug build of the assemblies whatever the configuration; C) no change: record that the architecture tests run in Debug only."
+**Context**: OPERATIONS — cause found; permission for a download
+
+---
+
+## Operations — Answer: download ArchUnitNET 0.13.5; the rules see async code in Release
+**Timestamp**: 2026-12-01T21:45:36Z
+**User Input**: "\"ArchUnitNET 0.13.4 can't see calls inside async methods in Release builds, so the clock rules check nothing there; 0.13.5 fixes it. May I download it from api.nuget.org?\"=\"A) Download 0.13.5 (Recommended)\""
+**AI Response**: "Directory.Packages.props: TngTech.ArchUnitNET.xUnitV3 0.13.4 to 0.13.5, which restore fetched with TngTech.ArchUnitNET 0.13.5 (the two approved packages; nothing else changed). With the probe, ArchUnitNET now records GetElapsedTime, Task.Delay with the TimeProvider and GetTimestamp for NvdRequestPacer in Release as in Debug. The probe was deleted (no marker left). Airlock.Architecture.Tests: 68 of 68 pass in Release and in Debug, so the calls inside async methods and async lambdas it now sees break no rule. The whole suite in Debug: 1,254 tests, 1,249 passed, 3 skipped, and the 2 failures that building with SDK 10.0.403 causes (SdkTests' pin and the notices' 10.0.15 row; global.json lowered for the runs and restored). The package is a test project's only, so THIRD-PARTY-NOTICES.md does not list it."
+**Context**: OPERATIONS — Release-build architecture rules fixed
+
+---

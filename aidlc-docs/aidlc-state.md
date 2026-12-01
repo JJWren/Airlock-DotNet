@@ -5,7 +5,7 @@
 **Workflow path**: Full (decision N8)
 **Current phase**: OPERATIONS
 **Current stage**: Operations — v2.0.1 released 2026-12-01 and checked, with follow-ups; v2.0.0 released 2026-11-04; Build and Test approved 2026-11-02T14:34:31Z
-**Last updated**: 2026-12-01T21:31:44Z
+**Last updated**: 2026-12-01T21:45:36Z
 
 ## INCEPTION PHASE
 
@@ -48,9 +48,9 @@ Per-unit stage applicability is confirmed during Workflow Planning.
       version 2.0.1, merged as 2dac0b7 (pull request 18), released 2026-12-01 as
       ghcr.io/jjwren/airlock-dotnet:2.0.1 and latest, both attestations verified from outside (`audit.md`)
 - [ ] Operations — follow-ups found 2026-11-30 and 2026-12-01 (`audit.md`): the notices for Dependabot's package
-      updates; its weekly Docker job's error; the architecture control test for `NvdRequestPacer`'s `TimeProvider`
-      call, which fails in a Release build. Syft's cancellation test on Windows, which failed 2.0.1's first release run,
-      is fixed in pull request 19
+      updates; its weekly Docker job's error. Fixed since: Syft's cancellation test on Windows, which failed 2.0.1's
+      first release run (pull request 19, merged as 8142e41); the architecture rules, blind to async code in Release
+      builds, with ArchUnitNET 0.13.5 (branch fix/release-architecture-rule)
 
 ## Skipped stages
 
