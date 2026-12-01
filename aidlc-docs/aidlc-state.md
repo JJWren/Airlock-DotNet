@@ -4,8 +4,8 @@
 **Project type**: Greenfield target workspace; brownfield source system (remote repository)
 **Workflow path**: Full (decision N8)
 **Current phase**: OPERATIONS
-**Current stage**: Operations — the first push to `JJWren/Airlock-DotNet`, 2026-11-03; Build and Test approved 2026-11-02T14:34:31Z
-**Last updated**: 2026-11-04T15:08:57Z
+**Current stage**: Operations — Syft v1.57.2 and the 2.0.1 release, started 2026-12-01; v2.0.0 released 2026-11-04; Build and Test approved 2026-11-02T14:34:31Z
+**Last updated**: 2026-12-01T20:46:38Z
 
 ## INCEPTION PHASE
 
@@ -38,10 +38,17 @@ Per-unit stage applicability is confirmed during Workflow Planning.
 
 ## OPERATIONS PHASE
 
-- [ ] Operations — the first push, 2026-11-03: main, then feature/u6-delivery as a pull request into main; then CI,
-      CodeQL, Dependabot and the first release, as `construction/build-and-test/integration-test-instructions.md`
-      ("After the push") lists. CI's first two runs found defects 9 to 11, fixed on the pull request's branch
-      (`construction/build-and-test/build-and-test-summary.md`); the merge waits for CI to pass
+- [x] Operations — the first push, 2026-11-03, and the first release, 2026-11-04, checked 2026-11-30 as
+      `construction/build-and-test/integration-test-instructions.md` ("After the push") lists: CI's first two runs
+      found defects 9 to 11 (`construction/build-and-test/build-and-test-summary.md`), pull request 1 merged as
+      9ae665b, v2.0.0 published to ghcr.io/jjwren/airlock-dotnet with both attestations verified from outside, CodeQL
+      with no open alert, Dependabot opening its updates
+- [ ] Operations — Syft v1.57.2 replaces v1.55.0, whose binary in the 2.0.0 image has a Critical finding in CISA's
+      Known Exploited Vulnerabilities and two High ones published since; `.grype.yaml` accepts none; version 2.0.1,
+      started 2026-12-01 (`audit.md`): pull request, CI, merge, release and its check
+- [ ] Operations — follow-ups found 2026-11-30 and 2026-12-01 (`audit.md`): the notices for Dependabot's package
+      updates; its weekly Docker job's error; the timing of Syft's cancellation test on Windows; the architecture
+      control test for `NvdRequestPacer`'s `TimeProvider` call, which fails in a Release build
 
 ## Skipped stages
 

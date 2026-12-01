@@ -53,8 +53,8 @@ lists them in its package, and their licence texts are in `licenses/questpdf/`, 
 
 ## Syft
 
-Syft v1.55.0, by Anchore, is in the image at `/app/bin/syft`. It is under the Apache License 2.0. Its licence text is
-`licenses/syft/LICENSE`, copied from Syft's v1.55.0 release, since Syft's own image carries none. Syft's binary
+Syft v1.57.2, by Anchore, is in the image at `/app/bin/syft`. It is under the Apache License 2.0. Its licence text is
+`licenses/syft/LICENSE`, copied from Syft's v1.57.2 release, since Syft's own image carries none. Syft's binary
 includes Go modules under their own licences. The SBOM attested with each published image lists them.
 
 ## Fonts

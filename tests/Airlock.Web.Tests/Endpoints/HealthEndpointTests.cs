@@ -29,7 +29,7 @@ public sealed class HealthEndpointTests
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal(status, health.GetProperty("status").GetString());
-        Assert.Equal("2.0.0", health.GetProperty("version").GetString());
+        Assert.Equal("2.0.1", health.GetProperty("version").GetString());
         var checks = health.GetProperty("checks").EnumerateArray().ToList();
         Assert.Equal(["Syft", "NVD API key"], checks.Select(check => check.GetProperty("name").GetString()));
         Assert.Equal(syftAvailable, checks[0].GetProperty("passing").GetBoolean());

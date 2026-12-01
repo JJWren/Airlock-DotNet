@@ -51,7 +51,7 @@ this copy over a release, add `--build`; `docker compose pull` returns to the re
 
 1. Install the .NET SDK that `global.json` names: 10.0.403, or a later 10.0.4xx patch. Building inside Visual Studio
    needs version 18.9 or later; the command line works either way.
-2. Install Syft v1.55.0 into the repository's `bin/` folder. The script checks the download against the SHA-256 it
+2. Install Syft v1.57.2 into the repository's `bin/` folder. The script checks the download against the SHA-256 it
    carries and against the release's checksums file before it unpacks anything.
    - Windows: `./scripts/install-tools.ps1`
    - Linux and macOS: `sh scripts/install-tools.sh`
@@ -150,7 +150,7 @@ Errors are RFC 9457 problems; each type is described in `docs/api/problems.md`.
 
 ## What Syft finds
 
-From Syft v1.55.0, checked against one sample of each kind:
+From Syft v1.57.2, checked against one sample of each kind:
 - Manifests and lock files, such as `requirements.txt` and `package-lock.json`, give their packages. A folder with
   several is one run.
 - `.jar` files give their Maven packages. `.zip` and `.tar.gz` archives are unpacked and give what is inside.
@@ -216,11 +216,11 @@ for a private one.
 Anyone can check a published image with the GitHub CLI:
 
 ```bash
-gh attestation verify oci://ghcr.io/jjwren/airlock-dotnet:2.0.0 --repo JJWren/Airlock-DotNet --signer-workflow JJWren/Airlock-DotNet/.github/workflows/release.yml
+gh attestation verify oci://ghcr.io/jjwren/airlock-dotnet:2.0.1 --repo JJWren/Airlock-DotNet --signer-workflow JJWren/Airlock-DotNet/.github/workflows/release.yml
 ```
 
 ```bash
-gh attestation verify oci://ghcr.io/jjwren/airlock-dotnet:2.0.0 --repo JJWren/Airlock-DotNet --predicate-type https://spdx.dev/Document/v2.3
+gh attestation verify oci://ghcr.io/jjwren/airlock-dotnet:2.0.1 --repo JJWren/Airlock-DotNet --predicate-type https://spdx.dev/Document/v2.3
 ```
 
 ## Development
@@ -251,9 +251,8 @@ gh attestation verify oci://ghcr.io/jjwren/airlock-dotnet:2.0.0 --repo JJWren/Ai
 
   The smoke test reads no `.env`, and uses port 18080 and the Compose project `airlock-smoke`.
 - **The image scan** fails on a High or Critical vulnerability that has a fix. To accept one while waiting for that fix,
-  add it to `.grype.yaml` with its package and a reason that starts with a review date, as the entries there do. CI
-  fails again once the date has passed. The ones accepted today are in Syft v1.55.0's own binary, built with Go 1.26.8;
-  they go when a Syft built with a newer Go replaces it.
+  add it to `.grype.yaml` with its package and a reason that starts with `review-by YYYY-MM-DD:`. CI fails again once
+  the date has passed. None is accepted today: Syft v1.57.2 cleared the ones in the binary of the Syft before it.
 
 ## Licensing and credits
 
