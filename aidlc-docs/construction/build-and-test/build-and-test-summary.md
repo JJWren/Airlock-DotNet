@@ -200,3 +200,5 @@ NuGet's cache, was empty there and Syft finished first. GitHub's Ubuntu run had 
   `TerminalTests`, which name the version. With it, .NET's 10.0.15 patch, whose ASP.NET Core runtime fixes three High
   findings the scan met in 10.0.14: `global.json`, the `Dockerfile`'s SDK and runtime images, the notices and
   `SdkTests`.
+- After 2.0.1's first release run failed on it, 2026-12-01: `SyftIntegrationTests`' cancellation test cancels once
+  Syft's process has started, not after a fixed 1.5 s that a fast runner's Syft could outlast.

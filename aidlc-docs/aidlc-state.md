@@ -4,8 +4,8 @@
 **Project type**: Greenfield target workspace; brownfield source system (remote repository)
 **Workflow path**: Full (decision N8)
 **Current phase**: OPERATIONS
-**Current stage**: Operations — Syft v1.57.2 and the 2.0.1 release, started 2026-12-01; v2.0.0 released 2026-11-04; Build and Test approved 2026-11-02T14:34:31Z
-**Last updated**: 2026-12-01T20:54:07Z
+**Current stage**: Operations — pull request 18 (Syft v1.57.2, .NET 10.0.15) merged 2026-12-01 as 2dac0b7 and v2.0.1 tagged, its release running; v2.0.0 released 2026-11-04; Build and Test approved 2026-11-02T14:34:31Z
+**Last updated**: 2026-12-01T21:19:29Z
 
 ## INCEPTION PHASE
 
@@ -44,11 +44,13 @@ Per-unit stage applicability is confirmed during Workflow Planning.
       9ae665b, v2.0.0 published to ghcr.io/jjwren/airlock-dotnet with both attestations verified from outside, CodeQL
       with no open alert, Dependabot opening its updates
 - [ ] Operations — Syft v1.57.2 replaces v1.55.0, whose binary in the 2.0.0 image has a Critical finding in CISA's
-      Known Exploited Vulnerabilities and two High ones published since; `.grype.yaml` accepts none; .NET 10.0.15; version 2.0.1,
-      started 2026-12-01 (`audit.md`): pull request, CI, merge, release and its check
+      Known Exploited Vulnerabilities and two High ones published since; `.grype.yaml` accepts none; .NET 10.0.15;
+      version 2.0.1, merged as 2dac0b7 and tagged 2026-12-01 (`audit.md`, pull request 18); left: the release and its
+      check
 - [ ] Operations — follow-ups found 2026-11-30 and 2026-12-01 (`audit.md`): the notices for Dependabot's package
-      updates; its weekly Docker job's error; the timing of Syft's cancellation test on Windows; the architecture
-      control test for `NvdRequestPacer`'s `TimeProvider` call, which fails in a Release build
+      updates; its weekly Docker job's error; the architecture control test for `NvdRequestPacer`'s `TimeProvider`
+      call, which fails in a Release build. Syft's cancellation test on Windows, which failed 2.0.1's first release run,
+      is fixed on branch fix/syft-cancel-test
 
 ## Skipped stages
 

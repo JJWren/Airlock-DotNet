@@ -92,8 +92,15 @@ public sealed class SyftIntegrationTests : IDisposable
         var large = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
         using var cancel = CancellationTokenSource.CreateLinkedTokenSource(Test.Token);
         var run = Generator().GenerateAsync(new DirectorySource(Directory.Exists(large) ? large : AppContext.BaseDirectory), cancel.Token).AsTask();
-        await Task.Delay(1_500, Test.Token);
 
+        // Cancel as soon as Syft runs: on a fast runner it can finish a small folder within a fixed delay.
+        var startBy = DateTime.UtcNow.AddSeconds(10);
+        while (Process.GetProcessesByName(processName).Length <= before && !run.IsCompleted && DateTime.UtcNow < startBy)
+        {
+            await Task.Delay(10, Test.Token);
+        }
+
+        Assert.False(run.IsCompleted, "Syft ended before it could be cancelled");
         await cancel.CancelAsync();
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => run.WaitAsync(TimeSpan.FromSeconds(5), Test.Token));
