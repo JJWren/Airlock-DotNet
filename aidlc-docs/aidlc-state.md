@@ -5,7 +5,7 @@
 **Workflow path**: Full (decision N8)
 **Current phase**: OPERATIONS
 **Current stage**: Operations — Syft v1.57.2 and the 2.0.1 release, started 2026-12-01; v2.0.0 released 2026-11-04; Build and Test approved 2026-11-02T14:34:31Z
-**Last updated**: 2026-12-01T20:46:38Z
+**Last updated**: 2026-12-01T20:54:07Z
 
 ## INCEPTION PHASE
 
@@ -44,7 +44,7 @@ Per-unit stage applicability is confirmed during Workflow Planning.
       9ae665b, v2.0.0 published to ghcr.io/jjwren/airlock-dotnet with both attestations verified from outside, CodeQL
       with no open alert, Dependabot opening its updates
 - [ ] Operations — Syft v1.57.2 replaces v1.55.0, whose binary in the 2.0.0 image has a Critical finding in CISA's
-      Known Exploited Vulnerabilities and two High ones published since; `.grype.yaml` accepts none; version 2.0.1,
+      Known Exploited Vulnerabilities and two High ones published since; `.grype.yaml` accepts none; .NET 10.0.15; version 2.0.1,
       started 2026-12-01 (`audit.md`): pull request, CI, merge, release and its check
 - [ ] Operations — follow-ups found 2026-11-30 and 2026-12-01 (`audit.md`): the notices for Dependabot's package
       updates; its weekly Docker job's error; the timing of Syft's cancellation test on Windows; the architecture

@@ -4,17 +4,17 @@ using Airlock.Delivery.Tests.Support;
 
 namespace Airlock.Delivery.Tests;
 
-// Q-U6-I1 — one SDK band: global.json names 10.0.403 with latestPatch, and the image builds with an SDK of that band,
+// Q-U6-I1 — one SDK band: global.json names 10.0.404 with latestPatch, and the image builds with an SDK of that band,
 // no older, so a Dependabot update of the image may merge before global.json's.
 public sealed partial class SdkTests
 {
     [Fact]
-    public void Global_json_names_SDK_10_0_403_any_later_patch_and_the_testing_platform()
+    public void Global_json_names_SDK_10_0_404_any_later_patch_and_the_testing_platform()
     {
         using var global = JsonDocument.Parse(Repository.Read("global.json"));
         var root = global.RootElement;
 
-        Assert.Equal("10.0.403", root.GetProperty("sdk").GetProperty("version").GetString());
+        Assert.Equal("10.0.404", root.GetProperty("sdk").GetProperty("version").GetString());
         Assert.Equal("latestPatch", root.GetProperty("sdk").GetProperty("rollForward").GetString());
         Assert.Equal("Microsoft.Testing.Platform", root.GetProperty("test").GetProperty("runner").GetString());
     }

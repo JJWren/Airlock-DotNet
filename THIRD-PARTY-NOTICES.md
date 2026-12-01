@@ -13,7 +13,7 @@ the SDK, which brings `Microsoft.AspNetCore.App.Internal.Assets`, changes its li
 
 | Package | Version | Licence | Copyright, as the package states it |
 |---|---|---|---|
-| Microsoft.AspNetCore.App.Internal.Assets | 10.0.14 | MIT | © Microsoft Corporation. All rights reserved. |
+| Microsoft.AspNetCore.App.Internal.Assets | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.AspNetCore.OpenApi | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. |
 | Microsoft.OpenApi | 2.12.2 | MIT | © Microsoft Corporation. All rights reserved. |
 | MudBlazor | 9.11.0 | MIT | Copyright 2026 MudBlazor |

@@ -49,7 +49,7 @@ this copy over a release, add `--build`; `docker compose pull` returns to the re
 
 ## Running from source
 
-1. Install the .NET SDK that `global.json` names: 10.0.403, or a later 10.0.4xx patch. Building inside Visual Studio
+1. Install the .NET SDK that `global.json` names: 10.0.404, or a later 10.0.4xx patch. Building inside Visual Studio
    needs version 18.9 or later; the command line works either way.
 2. Install Syft v1.57.2 into the repository's `bin/` folder. The script checks the download against the SHA-256 it
    carries and against the release's checksums file before it unpacks anything.

@@ -1261,3 +1261,27 @@ UI does NOT go through HTTP API (API tested separately), "Q4 — Is the reverse-
 **Context**: OPERATIONS — Syft replaced locally; tests pass
 
 ---
+
+## Operations — Pull request 18 opened; question on the 2.0.1 tag's signature
+**Timestamp**: 2026-12-01T20:47:57Z
+**User Input**: "(none — continuing the Syft replacement)"
+**AI Response**: "On branch fix/syft-1.57.2 from main (9ae665b, the same tree as feature/u6-delivery), staged the 13 changed files; the check of the 145 added lines for keys, tokens, personal paths, the machine name, the time zone and LAN addresses found nothing. Committed 5136a42 'Replace Syft v1.55.0 with v1.57.2 and make the version 2.0.1', pushed the branch, and opened https://github.com/JJWren/Airlock-DotNet/pull/18 with the keyring sign-in; the app's Auto-fix watches it. This machine's GnuPG now has one secret key, 453139EFEF6115D9, but not 36369B93557E6BED9DDF4D4FEFE64A6B79D38A0D, the user.signingkey that tag.gpgsign uses, so a signed v2.0.1 tag would fail as v2.0.0's did. Asked, A/B/C: 'How should v2.0.1 be tagged once pull request 18 is merged?' — A) Unsigned, this once (Recommended); B) Signed with 453139EFEF6115D9; C) The owner tags it."
+**Context**: OPERATIONS — pull request 18; release tag's signature asked
+
+---
+
+## Operations — Answer: an unsigned 2.0.1 tag, this once
+**Timestamp**: 2026-12-01T20:52:37Z
+**User Input**: "\"Once pull request 18 is merged, how should v2.0.1 be tagged? Your git config signs tags with key 36369B93…, which still isn't on this machine; GnuPG now holds a different secret key, 453139EFEF6115D9.\"=\"A) Unsigned, this once (Recommended)\""
+**AI Response**: "Once CI passes and pull request 18 is merged, v2.0.1 is an annotated tag on the merge commit made with git tag --no-sign, for this release only; the git config stays as it is."
+**Context**: OPERATIONS — release tag approved unsigned, this once
+
+---
+
+## Operations — Pull request 18's first CI run: the .NET 10.0.15 patch
+**Timestamp**: 2026-12-01T20:54:07Z
+**User Input**: "(none — the app turned on Auto-fix for this session's pull requests; continuing the Syft replacement)"
+**AI Response**: "CI run 46741668151 on 5136a42: Lint, CodeQL and the GitGuardian check passed; three failed, all from a .NET patch released since, not from Syft. Image: Grype finds no Syft finding, but three High ones in Microsoft.AspNetCore.App.Runtime.linux-x64 10.0.14, fixed in 10.0.15 (GHSA-wr8v-9x5q-ggcm, GHSA-x33c-w48q-qrgc, GHSA-67wp-ghc2-fw2g). Test, on Ubuntu and Windows: NoticesTests, as the runners' SDK is 10.0.404, which global.json's latestPatch takes, and restores Microsoft.AspNetCore.App.Internal.Assets 10.0.15 while THIRD-PARTY-NOTICES.md lists 10.0.14. Fix: global.json to 10.0.404 (as Dependabot's dotnet-sdk update), the Dockerfile's build stage to mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d and its runtime stage to mcr.microsoft.com/dotnet/aspnet:10.0.15-noble-chiseled-extra@sha256:c8dd08a50d8ffd19bd8da72edee05a7ac15b486a5b1869cf46fdb370bf1fbc76 (the tags' index digests on mcr.microsoft.com; Dependabot's Docker updates only re-pinned 10.0.403 and 10.0.14), the notices' row to 10.0.15, and the README's SDK line and SdkTests to 10.0.404. This machine has SDK 10.0.403 only, so the Delivery tests were run with global.json lowered to 10.0.403 for the run and then restored: 86 tests, 84 passed; the 2 failures are the ones that lowering causes (SdkTests' pin, and NoticesTests, whose first difference is the 10.0.15 row). CI, with SDK 10.0.404, checks the rest."
+**Context**: OPERATIONS — CI failures on pull request 18 fixed
+
+---
