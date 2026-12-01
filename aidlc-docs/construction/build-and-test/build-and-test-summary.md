@@ -204,3 +204,5 @@ NuGet's cache, was empty there and Syft finished first. GitHub's Ubuntu run had 
 - After 2.0.1's first release run failed on it, 2026-12-01: `SyftIntegrationTests`' cancellation test cancels once
   a Syft process with a new id has started, not after a fixed 1.5 s that a fast runner's Syft could outlast, and
   tells its processes apart from another test's by id.
+- ArchUnitNET 0.13.5 (`Directory.Packages.props`), 2026-12-01: 0.13.4 missed every call inside an async method in a
+  Release build, so the architecture rules checked no async code there; Debug, as CI runs them, was unaffected.
