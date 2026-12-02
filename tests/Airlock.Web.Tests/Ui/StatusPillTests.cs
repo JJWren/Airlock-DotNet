@@ -47,6 +47,10 @@ public sealed class StatusPillTests
         Assert.Equal("System Status: DEGRADED", Text(pill));
         Assert.Equal(": Syft not found at /opt/airlock/bin/syft; NVD API key not configured", pill.Find(".airlock-pill .visually-hidden").TextContent.Trim());
         Assert.Equal("0", pill.Find(".airlock-pill").GetAttribute("tabindex"));
+
+        // MudBlazor opens a tooltip on keyboard focus only: it asks the browser whether the focus is visible, as
+        // focus moved with Tab is. This is a Tab onto the pill.
+        ui.JSInterop.Setup<bool>("mudElementRef.isFocusVisible").SetResult(true);
         pill.Find(".mud-tooltip-root").FocusIn();
 
         popovers.WaitForAssertion(() =>
