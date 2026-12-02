@@ -14,13 +14,13 @@ the SDK, which brings `Microsoft.AspNetCore.App.Internal.Assets`, changes its li
 | Package | Version | Licence | Copyright, as the package states it |
 |---|---|---|---|
 | Microsoft.AspNetCore.App.Internal.Assets | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.AspNetCore.OpenApi | 10.0.13 | MIT | © Microsoft Corporation. All rights reserved. |
-| Microsoft.OpenApi | 2.12.2 | MIT | © Microsoft Corporation. All rights reserved. |
-| MudBlazor | 9.11.0 | MIT | Copyright 2026 MudBlazor |
-| Polly.Core | 8.8.0 | BSD-3-Clause | Copyright (c) 2015-2026, App vNext |
-| Polly.RateLimiting | 8.8.0 | BSD-3-Clause | Copyright (c) 2015-2026, App vNext |
-| QuestPDF | 2026.9.1 | QuestPDF Community License | Marcin Ziąbek, QuestPDF contributors |
-| Scalar.AspNetCore | 2.18.3 | MIT | None stated in the package; its authors are Scalar |
+| Microsoft.AspNetCore.OpenApi | 10.0.15 | MIT | © Microsoft Corporation. All rights reserved. |
+| Microsoft.OpenApi | 2.13.0 | MIT | © Microsoft Corporation. All rights reserved. |
+| MudBlazor | 9.14.0 | MIT | Copyright 2026 MudBlazor |
+| Polly.Core | 8.9.1 | BSD-3-Clause | Copyright (c) 2015-2026, App vNext |
+| Polly.RateLimiting | 8.9.1 | BSD-3-Clause | Copyright (c) 2015-2026, App vNext |
+| QuestPDF | 2026.9.2 | QuestPDF Community License | Marcin Ziąbek, QuestPDF contributors |
+| Scalar.AspNetCore | 2.21.0 | MIT | None stated in the package; its authors are Scalar |
 
 The two Microsoft.AspNetCore packages also ship ASP.NET Core's notices for the code they include from others:
 `licenses/microsoft-aspnetcore/THIRD-PARTY-NOTICES.TXT`, copied from the packages, where both files are the same.
@@ -32,8 +32,8 @@ businesses with annual gross revenue under USD 1,000,000, and for charitable org
 open-source projects. Public-sector entities and publicly traded companies are not eligible, whatever their revenue.
 The full terms decide who needs a paid licence. They are in `licenses/questpdf/LICENSE.md`, copied from the package.
 
-QuestPDF's native libraries, `libQuestPdfSkia.so` and `libqpdf.so` on Linux, are built from the projects below. QuestPDF
-lists them in its package, and their licence texts are in `licenses/questpdf/`, copied from there:
+QuestPDF's native libraries, `libquestpdf_skia.so` and `libquestpdf_qpdf.so` on Linux, are built from the projects below.
+QuestPDF lists them in its package, and their licence texts are in `licenses/questpdf/`, copied from there:
 
 | Project | Licence | File |
 |---|---|---|
