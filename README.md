@@ -47,6 +47,8 @@ Open <http://localhost:8080>. `docker compose up` runs the published release nam
 by default. When that tag cannot be pulled, as before the first release, Compose builds this copy instead. To run
 this copy over a release, add `--build`; `docker compose pull` returns to the release afterwards.
 
+New to Airlock? `docs/getting-started.md` walks through a first scan, of two sample manifests, in the UI and the API.
+
 ## Running from source
 
 1. Install the .NET SDK that `global.json` names: 10.0.404, or a later 10.0.4xx patch. Building inside Visual Studio
