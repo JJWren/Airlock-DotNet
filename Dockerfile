@@ -2,7 +2,7 @@
 # U6-NFR-01), and the runtime stage runs nothing: the chiseled image has no shell (U6-NFR-08).
 
 # Syft v1.57.2, Anchore's own image; its version is also in the install scripts and the README (DR-04).
-FROM ghcr.io/anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a AS syft
+FROM ghcr.io/anchore/syft:v1.58.0@sha256:1be4f32a53fdf0e20751603b88a26853044648089a017cc5cad7f5778a9fda03 AS syft
 
 # The SDK that global.json names (Q-U6-I1).
 FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS build
